@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🎡 놀이동산 합동 비서실</title>
+<meta name="description" content="공주 님과 피클들이 함께 쓰는 놀이동산 스타일 합동 비서실 — 공동 메모 전광판과 실시간 톡이 있는 광장.">
+<meta name="theme-color" content="#cfeaff">
+<meta property="og:title" content="🎡 놀이동산 합동 비서실">
+<meta property="og:description" content="피클들이 광장에 모여 할 일과 한마디를 실시간으로 나눠요.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffd75e'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%8E%A1%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 진단용 훅: 브라우저 콘솔 오류를 모아 두기만 합니다. -->
+<script>window.__officeErrors=[];addEventListener('error',function(e){window.__officeErrors.push(String((e&&e.message)||e))});addEventListener('unhandledrejection',function(e){window.__officeErrors.push('promise: '+String((e&&e.reason)||e))});</script>
+
+<div class="sky-deco" aria-hidden="true">
+  <span class="cloud cloud-a"></span>
+  <span class="cloud cloud-b"></span>
+  <span class="cloud cloud-c"></span>
+  <span class="balloon-fly bf1"></span>
+  <span class="balloon-fly bf2"></span>
+</div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark" aria-hidden="true">🎡</span>
+    <div class="brand-text">
+      <h1>놀이동산 합동 비서실</h1>
+      <p>공주 님과 피클들의 광장 · 함께 쓰는 비서실</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <button class="chip chip-room" id="roomChip" type="button" title="방 코드를 복사합니다">
+      <span class="chip-label">ROOM</span><b id="roomCode">pickle-office</b><span class="copy">복사</span>
+    </button>
+    <span class="chip chip-conn" id="connChip" data-state="connecting"><i class="dot"></i><span id="connText">연결 중…</span></span>
+    <button class="btn btn-ghost" id="btnSettings" type="button">⚙ 설정</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ── 히어로 ───────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">AMUSEMENT OFFICE · 24H OPEN</p>
+      <h2>오늘도 <em>놀이동산</em>처럼<br>신나는 비서실</h2>
+      <p class="lead">광장에 모인 피클들이 서로의 할 일과 한마디를 실시간으로 주고받아요.<br>
+        내 캐릭터를 골라 잔디 위로 들어와 보세요.</p>
+      <div class="hero-badges">
+        <span class="badge badge-pink">👥 접속 <b id="onlineCount">1</b>명</span>
+        <span class="badge badge-mint">📋 할 일 <b id="noteCount">0</b>개</span>
+        <span class="badge badge-butter">💬 오늘의 톡 <b id="chatCount">0</b>줄</span>
+      </div>
+    </div>
+
+    <div class="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <span class="cloud sc1"></span>
+      <span class="cloud sc2"></span>
+      <span class="cloud sc3"></span>
+      <div class="scene-hill"></div>
+      <div class="scene-ground"></div>
+
+      <div class="wheel-wrap">
+        <div class="wheel">
+          <div class="wheel-spokes"></div>
+          <div class="wheel-rim"></div>
+          <div class="wheel-hub"></div>
+          <span class="cabin" style="--a:0deg"><span class="cabin-arm"><span class="cabin-hold" style="--a:0deg"><i class="cabin-body c-pink"></i></span></span></span>
+          <span class="cabin" style="--a:45deg"><span class="cabin-arm"><span class="cabin-hold" style="--a:45deg"><i class="cabin-body c-mint"></i></span></span></span>
+          <span class="cabin" style="--a:90deg"><span class="cabin-arm"><span class="cabin-hold" style="--a:90deg"><i class="cabin-body c-butter"></i></span></span></span>
+          <span class="cabin" style="--a:135deg"><span class="cabin-arm"><span class="cabin-hold" style="--a:135deg"><i class="cabin-body c-lav"></i></span></span></span>
+          <span class="cabin" style="--a:180deg"><span class="cabin-arm"><span class="cabin-hold" style="--a:180deg"><i class="cabin-body c-pink"></i></span></span></span>
+          <span class="cabin" style="--a:225deg"><span class="cabin-arm"><span class="cabin-hold" style="--a:225deg"><i class="cabin-body c-mint"></i></span></span></span>
+          <span class="cabin" style="--a:270deg"><span class="cabin-arm"><span class="cabin-hold" style="--a:270deg"><i class="cabin-body c-butter"></i></span></span></span>
+          <span class="cabin" style="--a:315deg"><span class="cabin-arm"><span class="cabin-hold" style="--a:315deg"><i class="cabin-body c-lav"></i></span></span></span>
+        </div>
+        <div class="wheel-legs"></div>
+        <div class="wheel-base"></div>
+      </div>
+
+      <div class="booth">
+        <div class="booth-awning"></div>
+        <div class="booth-body">
+          <div class="booth-window"></div>
+          <div class="booth-sign">TICKET</div>
+        </div>
+      </div>
+
+      <span class="balloon bal-y"></span>
+      <span class="balloon bal-p"></span>
+      <span class="balloon bal-m"></span>
+
+      <div class="tree tree-1"><i></i></div>
+      <div class="tree tree-2"><i></i></div>
+    </div>
+  </section>
+
+  <!-- ── 내 프로필 ─────────────────────────────────────────── -->
+  <section class="card profile" id="profileCard">
+    <div class="card-head">
+      <h3>내 프로필</h3>
+      <p>광장에 나를 세팅해요 · 바꾸면 바로 모두에게 보여요</p>
+    </div>
+
+    <div class="profile-grid">
+      <label class="field field-nick">
+        <span class="field-label">닉네임</span>
+        <input id="nickInput" type="text" maxlength="12" autocomplete="off" placeholder="공주, 트루, 한나, 임현종…" value="공주">
+      </label>
+
+      <div class="field">
+        <span class="field-label">캐릭터</span>
+        <div class="char-picker" id="charPicker" role="radiogroup" aria-label="캐릭터 선택">
+          <button type="button" class="char-opt is-active" data-char="yellow" role="radio" aria-checked="true">
+            <img src="assets/char-yellow.png" alt="노란 니트 캐릭터" loading="eager">
+            <span class="char-name">노란 니트</span>
+          </button>
+          <button type="button" class="char-opt" data-char="purple" role="radio" aria-checked="false">
+            <img src="assets/char-purple.png" alt="보라 가디건 캐릭터" loading="lazy">
+            <span class="char-name">보라 가디건</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">지금 상태</span>
+        <div class="status-picker" id="statusPicker" role="radiogroup" aria-label="상태 선택">
+          <button type="button" class="status-opt is-active" data-status="열일 중" role="radio" aria-checked="true">🔥 열일 중</button>
+          <button type="button" class="status-opt" data-status="수다 중" role="radio" aria-checked="false">💬 수다 중</button>
+          <button type="button" class="status-opt" data-status="휴식 중" role="radio" aria-checked="false">☕ 휴식 중</button>
+          <button type="button" class="status-opt" data-status="외출 중" role="radio" aria-checked="false">🌈 외출 중</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 놀이동산 광장 ─────────────────────────────────────── -->
+  <section class="card plaza-card">
+    <div class="card-head plaza-head">
+      <div>
+        <h3>놀이동산 광장</h3>
+        <p>광장을 누르거나 방향키로 내 캐릭터를 움직여 보세요 · 말풍선은 실시간 톡에서 올라와요</p>
+      </div>
+      <div class="plaza-legend" id="plazaLegend"></div>
+    </div>
+
+    <div class="plaza" id="plaza" tabindex="0" aria-label="놀이동산 광장">
+      <div class="plaza-sky">
+        <span class="cloud pc1"></span>
+        <span class="cloud pc2"></span>
+      </div>
+      <div class="plaza-far"></div>
+      <div class="plaza-grass"></div>
+      <div class="plaza-path"></div>
+      <div class="plaza-fence"></div>
+      <div class="plaza-props">
+        <span class="lamp lamp-1"></span>
+        <span class="lamp lamp-2"></span>
+        <span class="ride-mini"></span>
+        <div class="tree pt-1"><i></i></div>
+        <div class="tree pt-2"><i></i></div>
+      </div>
+      <div class="stage" id="stage"></div>
+      <p class="plaza-empty" id="plazaEmpty">아직 광장엔 나뿐이에요. 위의 방 코드를 친구에게 알려 주면 같이 놀 수 있어요 🎠</p>
+    </div>
+  </section>
+
+  <!-- ── 전광판 & 톡 ───────────────────────────────────────── -->
+  <div class="board-grid">
+
+    <section class="card board">
+      <div class="card-head">
+        <h3>비서실 전광판</h3>
+        <p>함께 쓰는 할 일 · 한마디</p>
+      </div>
+
+      <form class="add-row" id="noteForm" autocomplete="off">
+        <input id="noteInput" type="text" maxlength="70" placeholder="할 일이나 한마디를 적어 주세요" aria-label="할 일 입력">
+        <button class="btn btn-pink" type="submit">등록</button>
+      </form>
+
+      <div class="tabs" id="boardTabs" role="tablist">
+        <button type="button" class="tab is-active" data-filter="all" role="tab" aria-selected="true">전체 <b>0</b></button>
+        <button type="button" class="tab" data-filter="todo" role="tab" aria-selected="false">하는 중 <b>0</b></button>
+        <button type="button" class="tab" data-filter="done" role="tab" aria-selected="false">완료 <b>0</b></button>
+      </div>
+
+      <ul class="note-list" id="noteList"></ul>
+      <p class="empty" id="noteEmpty">아직 전광판이 비어 있어요.<br>첫 할 일을 적어 볼까요?</p>
+    </section>
+
+    <section class="card talk">
+      <div class="card-head">
+        <h3>방명록 · 실시간 톡</h3>
+        <p>한 줄이면 충분해요</p>
+      </div>
+
+      <div class="talk-list" id="talkList" aria-live="polite"></div>
+
+      <div class="quick" id="quickLines">
+        <button type="button" data-text="커피 한 잔 하고 올게요 ☕">☕ 커피</button>
+        <button type="button" data-text="지금 집중 모드 🔥">🔥 집중</button>
+        <button type="button" data-text="고마워요! 🙌">🙌 고마워</button>
+        <button type="button" data-text="다들 어디 있어요? 🎡">🎡 어디?</button>
+      </div>
+
+      <form class="add-row" id="chatForm" autocomplete="off">
+        <input id="chatInput" type="text" maxlength="80" placeholder="한 줄 남기기" aria-label="한 줄 톡 입력">
+        <button class="btn btn-mint" type="submit">보내기</button>
+      </form>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <p>🎠 놀이동산 합동 비서실 · 계정 없이 바로 쓰는 실시간 광장</p>
+    <p class="foot-small">데이터는 <b id="footMode">GunDB 공개 릴레이</b>로 동기화돼요 · 방 코드 <b id="footRoom">pickle-office</b></p>
+  </footer>
+</main>
+
+<!-- ── 설정 ─────────────────────────────────────────────────── -->
+<dialog class="modal" id="settingsDialog">
+  <form class="modal-inner" id="settingsForm">
+    <div class="modal-head">
+      <h3>⚙ 비서실 설정</h3>
+      <button type="button" class="modal-x" id="btnCloseSettings" aria-label="닫기">✕</button>
+    </div>
+
+    <label class="field">
+      <span class="field-label">방 코드 (Room ID)</span>
+      <input id="roomInput" type="text" maxlength="40" autocomplete="off" placeholder="pickle-office">
+      <small>같은 방 코드를 쓰는 피클끼리 같은 광장에 모여요. 친구에게 이 코드만 알려 주세요.</small>
+    </label>
+
+    <fieldset class="field radios">
+      <legend class="field-label">동기화 방식</legend>
+      <label class="radio"><input type="radio" name="syncMode" value="gun"> <span>GunDB 공개 릴레이 <em>기본 · 계정 불필요</em></span></label>
+      <label class="radio"><input type="radio" name="syncMode" value="firebase"> <span>Firebase Realtime Database</span></label>
+      <label class="radio"><input type="radio" name="syncMode" value="local"> <span>이 기기만 <em>localStorage · 탭끼리 공유</em></span></label>
+    </fieldset>
+
+    <label class="field" id="relayField">
+      <span class="field-label">공개 릴레이 주소</span>
+      <input id="relayInput" type="text" autocomplete="off" placeholder="https://gunx.pages.dev/gun">
+      <small>기본값 그대로 두어도 됩니다. 연결이 안 되면 다른 공개 릴레이 주소를 넣어 보세요.</small>
+    </label>
+
+    <label class="field" id="fbField" hidden>
+      <span class="field-label">Firebase Realtime Database URL</span>
+      <input id="fbInput" type="text" autocomplete="off" placeholder="https://내-db-default-rtdb.firebaseio.com">
+      <small>규칙을 공개 읽기/쓰기로 둔 DB 주소를 넣으면 바로 연동돼요. (경로: /{방 코드})</small>
+    </label>
+
+    <div class="share-box">
+      <p>초대 링크</p>
+      <div class="share-row">
+        <input id="shareLink" type="text" readonly aria-label="초대 링크">
+        <button type="button" class="btn btn-ghost" id="btnCopyLink">복사</button>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-pink" id="btnSaveSettings">저장하고 다시 연결</button>
+      <button type="button" class="btn btn-ghost" id="btnCancelSettings">닫기</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gun/gun.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
