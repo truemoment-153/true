@@ -3,7 +3,8 @@
 공주 님과 피클들이 함께 쓰는 **놀이동산 스타일 합동 비서실** — 정적 웹페이지입니다.
 관람차와 풍선이 도는 광장에 캐릭터들이 돌아다니고, 공동 메모 전광판과 실시간 톡이 계정 없이 동기화돼요.
 
-- **사이트**: https://truemoment-153.github.io/pickle-amusement-office/
+- **저장소**: https://github.com/truemoment-153/true
+- **사이트**: https://truemoment-153.github.io/true/
 - **미리보기**: [`preview.png`](preview.png)
 
 ## 무엇이 있나요
