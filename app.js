@@ -86,7 +86,7 @@
   me.peer = uid(); // 세션마다 새 참가자 (같은 사람이 탭 두 개를 열면 두 캐릭터)
   me.pauseUntil = 0;
   me.x = clamp(Number(me.x) || 50, 8, 92);
-  me.y = clamp(Number(me.y) || 72, 34, 92);
+  me.y = clamp(Number(me.y) || 72, 52, 92);
   me.tx = me.x;
   me.ty = me.y;
 
@@ -510,20 +510,18 @@
 
   /* ── 광장: 아바타 ─────────────────────────────────────── */
   var avatars = new Map();
-  var stageRect = { w: 1, h: 1 };
 
   function visiblePeers() {
     var now = Date.now();
     var rows = [];
     Object.keys(view.presence).forEach(function (id) {
+      if (id === me.peer) return; // 내 캐릭터는 항상 로컬 값이 진실
       var p = view.presence[id];
       if (!p || !p.nick) return;
       if (Number(p.ts) && now - Number(p.ts) > PRESENCE_TTL) return;
       rows.push({ id: id, nick: String(p.nick).slice(0, 14), char: CHARS[p.char] ? p.char : 'yellow', status: STATUS_EMOJI[p.status] ? p.status : '열일 중', x: Number(p.x), y: Number(p.y), ts: Number(p.ts) });
     });
-    if (!rows.some(function (r) { return r.id === me.peer; })) {
-      rows.push({ id: me.peer, nick: me.nick, char: me.char, status: me.status, x: me.x, y: me.y, ts: Date.now() });
-    }
+    rows.push({ id: me.peer, nick: me.nick, char: me.char, status: me.status, x: me.x, y: me.y, ts: now });
     return rows;
   }
 
@@ -545,9 +543,9 @@
       bubble: node.querySelector('.bubble'),
       char: p.char,
       x: clamp(Number(p.x) || 50, 6, 94),
-      y: clamp(Number(p.y) || 70, 30, 94),
+      y: clamp(Number(p.y) || 70, 52, 92),
       tx: clamp(Number(p.x) || 50, 6, 94),
-      ty: clamp(Number(p.y) || 70, 30, 94),
+      ty: clamp(Number(p.y) || 70, 52, 92),
       bubbleText: ''
     };
   }
@@ -570,7 +568,7 @@
       if (av.st.textContent !== st) { av.st.textContent = st; av.st.title = p.status; }
       if (p.id !== me.peer) {
         av.tx = clamp(p.x, 6, 94);
-        av.ty = clamp(p.y, 30, 94);
+        av.ty = clamp(p.y, 52, 92);
       }
     });
 
@@ -613,7 +611,7 @@
 
   function pickWanderTarget() {
     me.tx = 10 + Math.random() * 80;
-    me.ty = 34 + Math.random() * 56;
+    me.ty = 54 + Math.random() * 36;
     me.pauseUntil = Date.now() + 2500 + Math.random() * 4500;
   }
 
@@ -654,14 +652,14 @@
       if (av.tx - av.x < -0.12) av.el.classList.add('face-left');
       else if (av.tx - av.x > 0.12) av.el.classList.remove('face-left');
 
-      var depth = clamp((av.y - 28) / 68, 0, 1);
+      var depth = clamp((av.y - 50) / 42, 0, 1);
       av.el.style.left =av.x.toFixed(2) + '%';
       av.el.style.top = av.y.toFixed(2) + '%';
       av.el.style.zIndex = String(3 + Math.round(av.y));
       av.el.style.transform = 'translate(-50%,-100%) scale(' + (0.9 + depth * 0.14).toFixed(3) + ')';
     });
 
-    if (Date.now() - lastPush > 900) { lastPush = Date.now(); pushPresence(false); }
+    if (Date.now() - lastPush > 2400) { lastPush = Date.now(); pushPresence(false); }
     requestAnimationFrame(frame);
   }
 
@@ -673,7 +671,7 @@
   function pushPresence(force) {
     if (!backend) return;
     var t = Date.now();
-    var moved = Math.abs(me.x - lastSent.x) > 0.35 || Math.abs(me.y - lastSent.y) > 0.35;
+    var moved = Math.abs(me.x - lastSent.x) > 0.6 || Math.abs(me.y - lastSent.y) > 0.6;
     if (!force && !moved && t - lastSent.at < 12000) return;
     lastSent = { x: me.x, y: me.y, at: t };
     backend.setPresence(me.peer, presencePayload());
@@ -682,7 +680,7 @@
   el.plaza.addEventListener('click', function (e) {
     var r = el.plaza.getBoundingClientRect();
     me.tx = clamp(((e.clientX - r.left) / r.width) * 100, 6, 94);
-    me.ty = clamp(((e.clientY - r.top) / r.height) * 100, 30, 94);
+    me.ty = clamp(((e.clientY - r.top) / r.height) * 100, 52, 92);
     me.pauseUntil = Date.now() + 12000;
   });
 
@@ -690,13 +688,14 @@
     var tag = (e.target && e.target.tagName) || '';
     if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
     if (el.dialog.hasAttribute('open')) return;
+    if (el.dialog.hasAttribute('open')) return;
     var step = 7;
     var used = true;
     switch (e.key) {
       case 'ArrowLeft': case 'a': case 'A': me.tx = clamp(me.tx - step, 6, 94); break;
       case 'ArrowRight': case 'd': case 'D': me.tx = clamp(me.tx + step, 6, 94); break;
-      case 'ArrowUp': case 'w': case 'W': me.ty = clamp(me.ty - step, 30, 94); break;
-      case 'ArrowDown': case 's': case 'S': me.ty = clamp(me.ty + step, 30, 94); break;
+      case 'ArrowUp': case 'w': case 'W': me.ty = clamp(me.ty - step, 52, 92); break;
+      case 'ArrowDown': case 's': case 'S': me.ty = clamp(me.ty + step, 52, 92); break;
       default: used = false;
     }
     if (used) { me.pauseUntil = Date.now() + 12000; e.preventDefault(); }
@@ -826,6 +825,7 @@
   el.btnSettings.addEventListener('click', openSettings);
   el.btnCloseSettings.addEventListener('click', closeSettings);
   el.btnCancelSettings.addEventListener('click', closeSettings);
+  $('#settingsForm').addEventListener('submit', function (e) { e.preventDefault(); });
   $$('input[name="syncMode"]').forEach(function (r) { r.addEventListener('change', updateModeFields); });
 
   el.btnCopyLink.addEventListener('click', function () {
@@ -856,19 +856,19 @@
   function bootstrapDemo() {
     var now = Date.now();
     var demoPeers = [
-      { id: 'demo-hanna', nick: '한나', char: 'purple', status: '수다 중', x: 31, y: 62 },
-      { id: 'demo-hj', nick: '임현종', char: 'yellow', status: '열일 중', x: 63, y: 74 },
-      { id: 'demo-kim', nick: '킴쌤', char: 'purple', status: '휴식 중', x: 76, y: 56 }
+      { id: 'demo-hanna', nick: '한나', char: 'purple', status: '수다 중', x: 26, y: 64 },
+      { id: 'demo-hj', nick: '임현종', char: 'yellow', status: '열일 중', x: 60, y: 80 },
+      { id: 'demo-kim', nick: '킴쌤', char: 'purple', status: '휴식 중', x: 79, y: 58 }
     ];
     var presence = {};
     demoPeers.forEach(function (p) { presence[p.id] = { nick: p.nick, char: p.char, status: p.status, x: p.x, y: p.y, ts: now }; });
 
     var chats = {};
     [
-      { by: '한나', byId: 'demo-hanna', char: 'purple', text: '커피 한 잔 하고 올게요 ☕', ts: now - 6 * 60000 },
-      { by: '임현종', byId: 'demo-hj', char: 'yellow', text: '다들 수고했어요 🙌', ts: now - 4 * 60000 },
-      { by: '킴쌤', byId: 'demo-kim', char: 'purple', text: '자료 정리해서 전광판에 올렸어요!', ts: now - 2 * 60000 },
-      { by: '공주', byId: me.peer, char: me.char, text: '광장 분위기 최고네요 🎡', ts: now - 60 * 1000 }
+      { by: '한나', byId: 'demo-hanna', char: 'purple', text: '커피 한 잔 하고 올게요 ☕', ts: now - 62 * 1000 },
+      { by: '임현종', byId: 'demo-hj', char: 'yellow', text: '다들 수고했어요 🙌', ts: now - 38 * 1000 },
+      { by: '킴쌤', byId: 'demo-kim', char: 'purple', text: '자료 정리해서 전광판에 올렸어요!', ts: now - 16 * 1000 },
+      { by: '공주', byId: me.peer, char: me.char, text: '광장 분위기 최고네요 🎡', ts: now - 5 * 1000 }
     ].forEach(function (c) {
       var id = 'demo-' + uid();
       chats[id] = Object.assign({ id: id }, c);
@@ -886,6 +886,10 @@
     });
 
     onData({ notes: notes, chats: chats, presence: presence });
+
+    me.x = 45; me.y = 87; me.tx = me.x; me.ty = me.y; me.pauseUntil = Date.now() + 3600 * 1000;
+    el.connChip.setAttribute('data-state', 'local');
+    el.connText.textContent = '예시 미리보기';
 
     var head = el.plaza.closest('.card').querySelector('.plaza-head');
     var flag = document.createElement('span');
@@ -921,19 +925,6 @@
       if (backend && me.peer) { try { backend.dropPresence(me.peer); } catch (e) { /* noop */ } }
     });
 
-    // 데모 참가자들도 천천히 돌아다니게
-    if (DEMO) {
-      setInterval(function () {
-        var peers = Object.keys(view.presence);
-        peers.forEach(function (id) {
-          if (id === me.peer) return;
-          view.presence[id].x = clamp(view.presence[id].x + (Math.random() - 0.5) * 26, 10, 90);
-          view.presence[id].y = clamp(view.presence[id].y + (Math.random() - 0.5) * 18, 40, 88);
-          view.presence[id].ts = Date.now();
-        });
-        renderPresence();
-      }, 4200);
-    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

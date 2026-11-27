@@ -37,9 +37,16 @@ style.css                  놀이동산 UI (관람차·풍선·티켓부스·픽
 app.js                     실시간 동기화 + 광장 애니메이션 + 전광판/톡
 assets/char-yellow.png     노란 브이넥 니트 캐릭터 (투명 PNG)
 assets/char-purple.png     연보라 가디건 + 노란 가방 캐릭터 (투명 PNG)
+assets/icon-192.png        홈 화면 아이콘
 assets/fonts/              Galmuri11 픽셀 폰트 (OFL 1.1, LICENSE-Galmuri.txt)
+manifest.webmanifest       홈 화면에 추가(PWA)용 설정
 preview.png                데스크톱 미리보기 (예시 데이터로 촬영)
 ```
+
+## 휴대폰 홈 화면에 추가
+
+아이폰 사파리에서 페이지를 연 뒤 **공유 → 홈 화면에 추가**를 누르면 앱처럼 전체 화면으로 열립니다.
+(안드로이드 크롬은 메뉴 → '홈 화면에 추가')
 
 ## 미리보기 모드
 

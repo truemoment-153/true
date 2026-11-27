@@ -1,0 +1,16 @@
+{
+  "name": "놀이동산 합동 비서실",
+  "short_name": "놀이동산 비서실",
+  "description": "공주 님과 피클들이 함께 쓰는 놀이동산 스타일 합동 비서실",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eaf7ff",
+  "theme_color": "#bfe7ff",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
